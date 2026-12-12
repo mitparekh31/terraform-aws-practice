@@ -1,7 +1,12 @@
+data "aws_vpc" "default" {
+  default = true
+}
+
 resource "aws_security_group" "module_sg" {
   # Using the variable ensures each environment gets a unique name!
   name        = "${var.environment}-security-group"
   description = "Security Group for ${var.environment} environment"
+  vpc_id      = data.aws_vpc.default.id
 
   ingress {
     description = "Allow SSH"
@@ -27,17 +32,17 @@ resource "aws_security_group" "module_sg" {
   }
 }
 
-
-
 resource "aws_instance" "dynamic_instance" {
 
   ami             = var.aws_ami_id
   instance_type   = var.instance_type
-  security_groups = ["${var.environment}-sg"]
+  security_groups = [aws_security_group.module_sg.name]
   key_name        = var.aws_key_name
 
   root_block_device {
     volume_size = var.aws_default_root_storage_size
+    volume_type = "gp3"
+
   }
 
   tags = {
