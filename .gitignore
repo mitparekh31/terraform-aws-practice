@@ -6,6 +6,8 @@
 *.tfstate
 *.tfstate.*
 
+*.pem
+
 # Terraform crash logs
 crash.log
 crash.*.log
