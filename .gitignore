@@ -1,51 +1,39 @@
+# Terraform provider files
+**/.terraform/
 
-# Terraform working directory
-**/.terraform/*
-
-# Terraform state files
+# Terraform state and backups
 *.tfstate
 *.tfstate.*
 
-*.pem
-
-# Terraform crash logs
-crash.log
-crash.*.log
+# Terraform variable values
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
 
 # Terraform plan files
 *.tfplan
 tfplan
-plan.out
 
-# Terraform variable files - may contain secrets
-*.tfvars
-*.tfvars.json
+# Terraform crash files
+crash.log
+crash.*.log
 
-# Override files
+# Override configurations
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
 
-# Local CLI configuration
-.terraformrc
-terraform.rc
-
-# Environment files and credentials
-.env
-.env.*
-!.env.example
-.aws/
-credentials
-*.pem
-*.key
-
 # SSH private keys
+*.pem
+*.ppk
 id_rsa
 id_ed25519
 
-# Editor and operating system files
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
+# Local environment files
+.env
+.env.*
+
+# Terraform CLI configuration
+.terraformrc
+terraform.rc
