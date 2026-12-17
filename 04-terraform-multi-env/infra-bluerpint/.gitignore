@@ -1,39 +1,36 @@
-# Terraform provider files
+
+# Terraform working directory
 **/.terraform/
 
-# Terraform state and backups
+# Terraform state
 *.tfstate
 *.tfstate.*
 
-# Terraform variable values
+# Terraform variable files
 *.tfvars
 *.tfvars.json
+
+# Allow example variable files
 !*.tfvars.example
 
 # Terraform plan files
 *.tfplan
 tfplan
 
-# Terraform crash files
+# Terraform crash logs
 crash.log
 crash.*.log
 
-# Override configurations
-override.tf
-override.tf.json
-*_override.tf
-*_override.tf.json
-
-# SSH private keys
+# Private SSH keys
 *.pem
 *.ppk
 id_rsa
 id_ed25519
 
-# Local environment files
+# Environment secrets
 .env
 .env.*
 
-# Terraform CLI configuration
+# Local Terraform CLI configuration
 .terraformrc
 terraform.rc
